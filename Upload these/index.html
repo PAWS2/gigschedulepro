@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gig Schedule Pro: the gig diary for people who play live</title>
+<meta name="description" content="Your dates, your stage times and who still owes you, all on your phone. Coming soon to Android. Sign up to hear the day it’s out.">
+<meta name="theme-color" content="#2B4AD0">
+<link rel="canonical" href="https://paws2.github.io/gigschedulepro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gig Schedule Pro">
+<meta property="og:url" content="https://paws2.github.io/gigschedulepro/">
+<meta property="og:title" content="Beer mats are for beer. Gigs go in Gig Schedule Pro.">
+<meta property="og:description" content="The gig diary for people who play live. Coming soon to Android. Sign up to hear the day it’s out.">
+<meta property="og:image" content="https://paws2.github.io/gigschedulepro/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pint on a beer mat next to a phone showing Gig Schedule Pro">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:900;font-display:swap;src:url(barlow-condensed-900.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Permanent Marker";font-display:swap;src:url(permanent-marker.woff2) format("woff2")}
+
+:root{
+  --blue:#2B4AD0; --blue-deep:#2340BC; --navy:#131F4A; --deep:#0D1637; --ink:#121B36;
+  --amber:#FFB526; --pale:#E4EAFC; --paper:#F3F4FA; --mute:#5A6484; --line:#C5CCE2; --bad:#B3261E;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif; --text:"Barlow",system-ui,sans-serif;
+  --side:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);color:var(--ink);font:400 18px/1.5 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,figure{margin:0;padding:0}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--side);padding-right:var(--side)}
+.big{font:900 clamp(44px,11vw,84px)/.88 var(--cond);letter-spacing:-.012em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:14px;background:var(--amber);color:var(--ink);font:600 18px/1 var(--text);text-decoration:none;cursor:pointer}
+.btn:hover{background:#FFC453}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.7;cursor:progress}
+
+/* the bar at the top */
+.top{position:absolute;left:0;right:0;top:0;z-index:3;color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px}
+.brand{display:flex;align-items:center;gap:12px;font:700 25px/1 var(--cond);text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:11px}
+.top .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid rgba(255,255,255,.75);border-radius:12px;font-weight:600;text-decoration:none}
+.top .go:hover{background:#fff;color:var(--ink);border-color:#fff}
+
+/* the bar at the pub */
+.hero{position:relative;color:#fff;overflow:hidden;background:radial-gradient(80% 60% at 62% 62%,#4A69F0 0%,var(--blue) 55%,var(--blue-deep) 100%)}
+.hero .wrap{padding-top:92px}
+.hero h1{font:900 clamp(62px,18.2vw,132px)/.86 var(--cond);letter-spacing:-.014em}
+.hero h1 span{display:block;white-space:nowrap}
+.hero .lead{max-width:33em;margin-top:18px;font-size:clamp(18px,4.6vw,21px);line-height:1.42}
+.props{position:relative;height:clamp(332px,calc(84vw + 32px),502px);margin:-10px calc(-1*var(--side)) -34px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),transparent);mask-image:linear-gradient(#000 calc(100% - 46px),transparent)}
+.glow{position:absolute;left:-12%;bottom:-14%;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,80,.42),rgba(255,170,40,.12) 58%,rgba(255,170,40,0))}
+.pint{position:absolute;left:calc(var(--side) - 14px);bottom:7%;height:80%;width:auto;max-width:none}
+.phone{position:absolute;right:var(--side);top:36px;width:clamp(178px,51vw,300px);padding:7px;border-radius:36px;background:#060A18;box-shadow:0 22px 50px rgba(4,8,28,.4)}
+.phone img{width:100%;border-radius:29px}
+.phone::after{content:"";position:absolute;left:50%;top:15px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#060A18}
+
+/* sign up */
+.join{position:relative;z-index:2;margin-bottom:44px;padding:26px clamp(20px,5vw,30px) 24px;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 18px 44px rgba(8,16,60,.28)}
+.join h2{font:900 clamp(33px,8.4vw,40px)/.95 var(--cond);letter-spacing:-.005em}
+.join h2:focus{outline:0}
+.join .when{margin-top:6px;color:var(--mute)}
+.join label.f{display:block;margin-top:16px;font-weight:600}
+.join input[type=text],.join input[type=email]{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:400 18px/1.2 var(--text)}
+.join input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,74,208,.22)}
+.join input[aria-invalid=true]{border-color:var(--bad)}
+.join .err{margin-top:5px;color:var(--bad);font-size:16px;font-weight:600}
+.join .err:empty{display:none}
+.tick{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:14px;font-weight:600;cursor:pointer}
+.tick input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--blue)}
+.more{margin-top:4px;padding:12px 14px;border-radius:12px;background:var(--pale);font-size:16.5px;line-height:1.45}
+.join .btn{width:100%;margin-top:18px}
+.join .fine{margin-top:14px;color:var(--mute);font-size:15.5px;line-height:1.45}
+.join .fail{margin-top:14px;padding:12px 14px;border-radius:12px;background:#FCE9E7;color:#8C1D18;font-size:16.5px}
+.join .done p{margin-top:12px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+
+/* the band chat */
+.chat{background:var(--navy);color:#fff}
+.chat .wrap{padding-top:clamp(56px,9vw,104px);padding-bottom:clamp(56px,9vw,104px)}
+.qa{margin-top:clamp(40px,7vw,76px)}
+.bub{display:inline-block;max-width:92%;padding:14px 22px 16px;border-radius:26px 26px 26px 7px;background:#2A376B;font:600 clamp(22px,5.8vw,29px)/1.18 var(--text)}
+.bub i{display:block;margin-bottom:3px;color:var(--amber);font-style:normal;font-size:16px}
+.qa .say{max-width:27em;margin-top:18px;color:#D3DBF6}
+.pic{max-width:444px;margin:18px 0 0 auto;padding:7px;border-radius:28px 28px 9px 28px;background:var(--blue)}
+.pic img{width:100%;border-radius:21px 21px 4px 21px}
+
+/* the set list */
+.deal{background:var(--blue);color:#fff}
+.deal .wrap{display:grid;gap:56px;justify-items:center;padding-top:clamp(64px,9vw,112px);padding-bottom:clamp(60px,9vw,104px)}
+.sheet{position:relative;color:var(--ink);width:min(100%,470px);padding:46px clamp(24px,7vw,46px) 40px;background:#FCFBF6;transform:rotate(-1.6deg);box-shadow:0 2px 3px rgba(8,16,60,.3),0 20px 40px rgba(8,16,60,.34);font-family:"Permanent Marker","Comic Sans MS",cursive;text-transform:uppercase}
+.sheet::before,.sheet::after{content:"";position:absolute;top:-17px;width:118px;height:36px;background:linear-gradient(180deg,#23262F,#15181F 40%,#1C1F28);clip-path:polygon(0 0,3% 22%,0 40%,3% 62%,0 80%,2% 100%,98% 100%,100% 78%,97% 58%,100% 38%,97% 18%,100% 0)}
+.sheet::before{left:-34px;transform:rotate(-33deg)}
+.sheet::after{right:-34px;transform:rotate(31deg)}
+.sheet h2{font-size:clamp(36px,10vw,50px);font-weight:400;line-height:1}
+.sheet ol{margin-top:18px;list-style:none;counter-reset:s;font-size:clamp(22px,6.2vw,29px);line-height:1.52}
+.sheet li{counter-increment:s;display:flex;gap:.55em}
+.sheet li::before{content:counter(s)}
+.sheet .enc{margin-top:14px;padding-top:12px;border-top:4px solid #C5221F;color:#B71C1A;font-size:clamp(19px,5.2vw,24px);line-height:1.3}
+.know{max-width:29em;margin-top:30px;font-size:17px}
+.film{width:min(100%,300px)}
+.film video{width:100%;aspect-ratio:9/16;border-radius:26px;background:var(--navy);box-shadow:0 20px 44px rgba(8,16,60,.4)}
+.film figcaption{margin-top:12px;text-align:center;font-weight:600}
+
+/* last call */
+.last{background:var(--amber);color:var(--ink)}
+.last .wrap{padding-top:clamp(60px,9vw,100px);padding-bottom:clamp(60px,9vw,100px)}
+.last .btn{margin-top:28px;background:var(--navy);color:#fff}
+.last .btn:hover{background:var(--blue)}
+.last :focus-visible{outline-color:var(--navy)}
+footer{background:var(--deep);color:#C9D2F0;font-size:16.5px}
+footer .wrap{padding-top:44px;padding-bottom:52px}
+footer h2{color:#fff;font:700 25px/1.1 var(--cond)}
+footer .data{max-width:44em}
+footer .data p{margin-top:10px}
+footer .end{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
+footer a{display:inline-block;padding:4px 0;color:#fff}
+
+@media (min-width:600px) and (max-width:899px){.pint{left:16%}}
+@media (min-width:900px){
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);grid-template-rows:auto auto 1fr;column-gap:44px;padding-top:128px}
+  .hero h1{font-size:clamp(74px,8.4vw,120px)}
+  .hero .lead{font-size:21px}
+  .props{grid-column:2;grid-row:1/4;height:auto;min-height:640px;margin:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .pint{left:-8%;bottom:4%;height:auto;width:72%}
+  .phone{right:0;top:0;width:min(68%,350px);padding:9px;border-radius:48px}
+  .phone img{border-radius:39px}
+  .phone::after{top:22px;width:12px;height:12px;margin-left:-6px}
+  .glow{left:-22%;bottom:-6%;width:104%}
+  .join{align-self:start;margin-top:30px;margin-bottom:72px}
+  .two{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+  .join .btn{width:auto;min-width:210px}
+  .qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,444px);gap:0 clamp(32px,6vw,84px);align-items:center}
+  .qa .pic{margin-top:0}
+  .bub{font-size:33px;padding:16px 26px 19px}
+  .qa .say{font-size:20px;margin-top:20px}
+  .deal .wrap{grid-template-columns:minmax(0,560px) 320px;justify-content:space-between;justify-items:start;align-items:center;gap:clamp(48px,8vw,120px)}
+  .sheet{width:100%;padding:56px 60px 50px}
+  .sheet h2{font-size:58px}
+  .sheet ol{font-size:34px}
+  .sheet .enc{font-size:27px}
+  .film{width:320px}
+  .know{margin-left:6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><img src="icon.png" width="44" height="44" alt="">Gig Schedule Pro</a>
+  <a class="go" href="#join">Sign up</a>
+</div></header>
+
+<main id="top">
+
+<section class="hero"><div class="wrap">
+  <h1><span>Beer mats</span> <span>are for beer.</span></h1>
+  <p class="lead">Gigs go in Gig Schedule Pro, the diary for people who play live. Your dates, your stage times and who still owes you, all on your phone.</p>
+
+  <div class="props">
+    <div class="glow"></div>
+    <div class="phone"><img src="app.webp" width="780" height="1688" alt="Gig Schedule Pro on a phone. The next gig is at the top with its load-in, soundcheck, stage and finish times, and the rest of December is listed below." fetchpriority="high"></div>
+    <img class="pint" src="pint.webp" width="800" height="1060" alt="A pint of beer on a beer mat." fetchpriority="high">
+  </div>
+
+  <div class="join" id="join">
+    <form id="form" novalidate>
+      <h2>Hear the day it’s out</h2>
+      <p class="when">Coming soon to Android.</p>
+      <div class="two">
+        <div>
+          <label class="f" for="name">First name</label>
+          <input type="text" id="name" name="name" autocomplete="given-name" maxlength="60" aria-describedby="name-e">
+          <p class="err" id="name-e"></p>
+        </div>
+        <div>
+          <label class="f" for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="email-e">
+          <p class="err" id="email-e"></p>
+        </div>
+      </div>
+      <label class="tick"><input type="checkbox" id="test" name="test" value="yes" aria-controls="more"><span>I’d like to help test it first</span></label>
+      <p class="more" id="more" hidden>Testers get the app free. You’ll need an Android phone, and please use the email address you have on Google Play. Testing is open in the UK, Ireland and Spain.</p>
+      <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="fail" id="fail" role="alert" hidden></p>
+      <button class="btn" type="submit" id="send">Sign me up</button>
+      <p class="fine">I’ll only email you about Gig Schedule Pro, and you can stop at any time. <a href="#details">How I use your details</a></p>
+    </form>
+    <div class="done" id="done" hidden>
+      <h2 id="done-h" tabindex="-1"></h2>
+      <p id="done-1"></p>
+      <p id="done-2"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="chat"><div class="wrap">
+  <h2 class="big">Five things the band will ask this week</h2>
+
+  <article class="qa">
+    <div><h3 class="bub"><i>Baz</i>What time are we on Friday?</h3>
+    <p class="say">Load-in, soundcheck, stage and finish are all on one page. Tap Share to send it to the band.</p></div>
+    <div class="pic"><img src="answer-1.webp" width="900" height="865" loading="lazy" alt="The day sheet for The Old Ferry on Friday 3 December: load-in 18:30, soundcheck 19:30, on stage 21:00, finish 23:30, with buttons for directions, call, WhatsApp, email, calendar and share."></div>
+  </article>
+
+  <article class="qa">
+    <div><h3 class="bub"><i>Jo</i>Are we free on the 22nd?</h3>
+    <p class="say">Booked, pencilled and blocked dates each look different, so a free night is easy to spot. You can send a venue your free dates as a list, too.</p></div>
+    <div class="pic"><img src="answer-2.webp" width="900" height="1371" loading="lazy" alt="The calendar for December 2027 with Wednesday 22 December chosen. It says Free."></div>
+  </article>
+
+  <article class="qa">
+    <div><h3 class="bub"><i>Baz</i>Did the hotel ever pay us?</h3>
+    <p class="say">Not yet. The app keeps count of who still owes you, and writes a polite reminder for you to send.</p></div>
+    <div class="pic"><img src="answer-3.webp" width="900" height="752" loading="lazy" alt="The Money screen: 730 pounds owed to you, with 550 pounds still to chase from the Kingfisher Hotel and buttons for paid, invoice and remind."></div>
+  </article>
+
+  <article class="qa">
+    <div><h3 class="bub"><i>Jo</i>Where even is The Lemon Tree?</h3>
+    <p class="say">Type a venue’s name and the app finds the address. After that, directions are one tap away.</p></div>
+    <div class="pic"><img src="answer-4.webp" width="900" height="609" loading="lazy" alt="Adding a gig at The Lemon Tree. The app says: Address found, 5 Bridge Street, Eastwick."></div>
+  </article>
+
+  <article class="qa">
+    <div><h3 class="bub"><i>Baz</i>What do we charge for New Year’s Eve?</h3>
+    <p class="say">Tell the app your usual fee and it works out your holiday rate. Bank holidays and busy nights are marked for the UK, Ireland, Spain and 11 more countries.</p></div>
+    <div class="pic"><img src="answer-5.webp" width="900" height="651" loading="lazy" alt="Adding a gig on 31 December. The app says: New Year’s Eve, one of the biggest nights of the year. Your holiday rate is 500 pounds."></div>
+  </article>
+
+  <div class="qa"><p class="bub"><i>Baz</i>Cheers. So what time are we on?</p></div>
+</div></section>
+
+<section class="deal"><div class="wrap">
+  <div>
+    <div class="sheet">
+      <h2>The deal</h2>
+      <ol><li>£6.99, once</li><li>No subscription</li><li>No adverts</li><li>No account</li><li>No signal needed</li></ol>
+      <p class="enc">Encore: your diary stays on your phone</p>
+    </div>
+    <p class="know">£6.99 is the UK price. In Ireland and Spain, Google Play will show it in euros. You’ll need Android 8 or newer, and an internet connection to look up addresses.</p>
+  </div>
+  <figure class="film">
+    <video controls playsinline preload="none" poster="film.jpg" aria-label="A 26 second film about Gig Schedule Pro"><source src="film.mp4" type="video/mp4"></video>
+    <figcaption>26 seconds, with the sound up</figcaption>
+  </figure>
+</div></section>
+
+<section class="last"><div class="wrap">
+  <h2 class="big">Know what time you’re on, even if Baz doesn’t.</h2>
+  <a class="btn" href="#join">Sign me up</a>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="data" id="details">
+    <h2>How I use your details</h2>
+    <p>I’m Darren Morgan, PP Records UK. If you sign up, I use your name and email address to tell you about Gig Schedule Pro. If you offer to test it, I also add your email address to the tester list on Google Play.</p>
+    <p>I keep the list in a private Google Sheet. I don’t sell it or pass it on. I keep your details for as long as I’m sending news about the app, or until you ask me to delete them. To see, change or delete them, email <a href="mailto:info@pprecords.co.uk">info@pprecords.co.uk</a>. You can also complain to the data protection authority where you live, such as the ICO in the UK or the AEPD in Spain.</p>
+    <p>This page has no cookies, adverts or trackers of its own. It’s hosted by GitHub, which may record visitors’ IP addresses to keep its service safe.</p>
+  </div>
+  <div class="end">
+    <span>© 2026 PP Records UK. Built by Darren Morgan.</span>
+    <a href="mailto:info@pprecords.co.uk">info@pprecords.co.uk</a>
+    <a href="https://paws2.github.io/soundcheck-privacy/gig-schedule-pro-privacy.html">The app’s privacy policy</a>
+    <span>The gigs and venues in the pictures are made up.</span>
+  </div>
+</div></footer>
+
+<script>
+/* Where sign-ups go: the web address of your Google Sheet script goes between the quotes.
+   While it's empty, the form opens an email to you instead, so it always works. */
+var SIGN_UPS = '';
+var INBOX = 'info@pprecords.co.uk';
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, form = $('form'), send = $('send'), label = send.textContent;
+  var test = $('test'); function more() { $('more').hidden = !test.checked; } test.addEventListener('change', more); more();
+
+  function wrong(id, text) { $(id + '-e').textContent = text; if (text) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); return !!text; }
+  ['name', 'email'].forEach(function (id) { $(id).addEventListener('input', function () { if ($(id + '-e').textContent) wrong(id, ''); }); });
+
+  function finish(title, one, two) {
+    form.hidden = true; $('done').hidden = false; $('done-h').textContent = title; $('done-1').textContent = one; $('done-2').textContent = two || ''; $('done-2').hidden = !two; $('done-h').focus();
+  }
+  function trouble(text) { $('fail').textContent = text; $('fail').hidden = false; send.disabled = false; send.textContent = label; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); $('fail').hidden = true;
+    var name = $('name').value.trim(), email = $('email').value.trim(), tester = test.checked;
+    var a = wrong('name', name ? '' : 'Type your first name.');
+    var b = wrong('email', !email ? 'Type your email address.' : /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(email) ? '' : 'That email address doesn’t look right. Check it and try again.');
+    if (a || b) { $(a ? 'name' : 'email').focus(); return; }
+
+    if (!SIGN_UPS) {
+      var body = 'Hi Darren,\n\nPlease put me on the list for Gig Schedule Pro.\n\nName: ' + name + '\nEmail: ' + email + '\nI’d like to test it: ' + (tester ? 'yes' : 'no') + '\n';
+      location.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent('Gig Schedule Pro sign-up') + '&body=' + encodeURIComponent(body);
+      finish('One more tap, ' + name, 'Your email app should have opened with a message to me. Press send and you’re on the list.', 'Nothing opened? Email ' + INBOX + ' and I’ll add you.');
+      return;
+    }
+
+    send.disabled = true; send.textContent = 'Signing you up…';
+    var stop = window.AbortController ? new AbortController() : null, clock = setTimeout(function () { if (stop) stop.abort(); }, 20000);
+    fetch(SIGN_UPS, { method: 'POST', body: new URLSearchParams({ name: name, email: email, test: tester ? 'yes' : 'no', website: form.website.value }), signal: stop ? stop.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        clearTimeout(clock); if (!r || !r.ok) throw new Error('not saved');
+        finish('You’re on the list, ' + name, tester ? 'Thanks for offering to test it. I’ll email you when there’s a version for you to try.' : 'I’ll email you the day it’s out.', 'You’ll get a short email from me now, so you know it worked. If you can’t see it, look in your spam folder.');
+      })
+      .catch(function () { clearTimeout(clock); trouble('That didn’t go through, so you’re not on the list yet. Try again, or email ' + INBOX + ' and I’ll add you.'); });
+  });
+})();
+</script>
+</body>
+</html>
